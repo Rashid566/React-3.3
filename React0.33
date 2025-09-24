@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Person Class Hierarchy Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .demo-section {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #4299e1;
+        }
+        .output {
+            background-color: #1a202c;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-line;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .person-card {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .person-card h3 {
+            margin-top: 0;
+            color: #2d3748;
+        }
+        .person-card.student {
+            border-left: 4px solid #48bb78;
+        }
+        .person-card.teacher {
+            border-left: 4px solid #ed8936;
+        }
+        .person-card.person {
+            border-left: 4px solid #4299e1;
+        }
+        button {
+            background-color: #4299e1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background-color: #3182ce;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Person Class Hierarchy with Student and Teacher Subclasses</h1>
+        
+        <div class="demo-section">
+            <h2>Live Demo</h2>
+            <button onclick="runDemo()">Run Demo</button>
+            <button onclick="clearOutput()">Clear Output</button>
+            <div id="output" class="output"></div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Interactive Examples</h2>
+            <div id="examples"></div>
+        </div>
+    </div>
+
+    <script>
+        // ------------------------
+        // JavaScript Classes
+        // ------------------------
+
+        // Base Person class
+        class Person {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+
+            displayInfo() {
+                return `Name: ${this.name}, Age: ${this.age}`;
+            }
+
+            greet() {
+                return `Hello, I'm ${this.name}`;
+            }
+        }
+
+        // Student class extending Person
+        class Student extends Person {
+            constructor(name, age, grade, course) {
+                super(name, age);
+                this.grade = grade;
+                this.course = course;
+            }
+
+            displayInfo() {
+                return `${super.displayInfo()}, Grade: ${this.grade}, Course: ${this.course}`;
+            }
+
+            study() {
+                return `${this.name} is studying ${this.course}`;
+            }
+
+            greet() {
+                return `Hi! I'm ${this.name}, a student in grade ${this.grade}`;
+            }
+        }
+
+        // Teacher class extending Person
+        class Teacher extends Person {
+            constructor(name, age, subject, department) {
+                super(name, age);
+                this.subject = subject;
+                this.department = department;
+            }
+
+            displayInfo() {
+                return `${super.displayInfo()}, Subject: ${this.subject}, Department: ${this.department}`;
+            }
+
+            teach() {
+                return `${this.name} teaches ${this.subject} in the ${this.department} department`;
+            }
+
+            greet() {
+                return `Hello, I'm ${this.name}, a ${this.subject} teacher`;
+            }
+        }
+
+        // ------------------------
+        // Demo Functions
+        // ------------------------
+
+        function runDemo() {
+            const output = document.getElementById('output');
+            output.textContent = '';
+
+            const logs = [];
+
+            // Create instances
+            const person = new Person("John Doe", 30);
+            const student1 = new Student("Alice Johnson", 16, "A", "Computer Science");
+            const student2 = new Student("Bob Smith", 17, "B+", "Mathematics");
+            const teacher1 = new Teacher("Dr. Sarah Wilson", 45, "Computer Science", "Engineering");
+            const teacher2 = new Teacher("Prof. Michael Brown", 52, "Mathematics", "Science");
+
+            const people = [person, student1, student2, teacher1, teacher2];
+
+            logs.push("=== Person Class Hierarchy Demo ===\n");
+
+            people.forEach((p, i) => {
+                logs.push(`Person ${i+1} Info: ${p.displayInfo()}`);
+                logs.push(`Person ${i+1} Greeting: ${p.greet()}`);
+                if(p instanceof Student) logs.push(`Studying: ${p.study()}`);
+                if(p instanceof Teacher) logs.push(`Teaching: ${p.teach()}`);
+                logs.push('');
+            });
+
+            output.textContent = logs.join('\n');
+        }
+
+        function clearOutput() {
+            document.getElementById('output').textContent = '';
+        }
+
+        // Interactive examples displayed as cards
+        function createInteractiveExamples() {
+            const examplesDiv = document.getElementById('examples');
+
+            const person = new Person("John Doe", 30);
+            const student = new Student("Alice Johnson", 16, "A", "Computer Science");
+            const teacher = new Teacher("Dr. Sarah Wilson", 45, "Computer Science", "Engineering");
+
+            const instances = [
+                { obj: person, type: 'person', title: 'Person Instance' },
+                { obj: student, type: 'student', title: 'Student Instance' },
+                { obj: teacher, type: 'teacher', title: 'Teacher Instance' }
+            ];
+
+            instances.forEach(instance => {
+                const card = document.createElement('div');
+                card.className = `person-card ${instance.type}`;
+                card.innerHTML = `
+                    <h3>${instance.title}</h3>
+                    <p><strong>Info:</strong> ${instance.obj.displayInfo()}</p>
+                    <p><strong>Greeting:</strong> ${instance.obj.greet()}</p>
+                    ${instance.type === 'student' ? `<p><strong>Study:</strong> ${instance.obj.study()}</p>` : ''}
+                    ${instance.type === 'teacher' ? `<p><strong>Teaching:</strong> ${instance.obj.teach()}</p>` : ''}
+                `;
+                examplesDiv.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', createInteractiveExamples);
+    </script>
+</body>
+</html>
